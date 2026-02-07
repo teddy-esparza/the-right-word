@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mystery</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: #ffffff;
+  padding-top: 70px;
+}
+
+h1 {
+  font-weight: 400;
+  color: #222;
+  margin-bottom: 10px;
+  opacity: 0;
+  animation: fadeIn 2s forwards;
+}
+
+h2 {
+  font-weight: 300;
+  color: #444;
+  margin-bottom: 40px;
+  opacity: 0;
+  animation: fadeIn 2s forwards;
+  animation-delay: 1.5s;
+}
+
+/* Animación fade */
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+/* Input area */
+#inputArea {
+  transition: opacity 1s ease;
+}
+
+.fade-out {
+  opacity: 0;
+}
+
+/* Input */
+input {
+  padding: 12px;
+  font-size: 18px;
+  text-align: center;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  outline: none;
+  width: 220px;
+}
+
+button {
+  margin-left: 10px;
+  padding: 12px 18px;
+  font-size: 16px;
+  border: none;
+  background: #333;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #555;
+}
+
+/* Caja */
+#boxContainer {
+  opacity: 0;
+  margin-top: 60px;
+  transition: opacity 1.5s ease;
+}
+
+.show {
+  opacity: 1 !important;
+}
+
+.scene {
+  width: 160px;
+  height: 160px;
+  margin: 0 auto;
+  perspective: 800px;
+  position: relative;
+}
+
+.scene::after {
+  content: "";
+  width: 120px;
+  height: 20px;
+  background: rgba(0,0,0,0.2);
+  position: absolute;
+  bottom: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  filter: blur(6px);
+}
+
+.box {
+  width: 160px;
+  height: 160px;
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.spin-once {
+  animation: spinY 4s ease-out forwards;
+}
+
+.settle {
+  animation: settle 0.6s ease-out forwards;
+}
+
+.face {
+  position: absolute;
+  width: 160px;
+  height: 160px;
+  background: linear-gradient(135deg, #c49a6c, #8b5a2b);
+  border: 2px solid #5b3a1f;
+}
+
+.front  { transform: rotateY(0deg) translateZ(80px); }
+.back   { transform: rotateY(180deg) translateZ(80px); }
+.right  { transform: rotateY(90deg) translateZ(80px); }
+.left   { transform: rotateY(-90deg) translateZ(80px); }
+.top    { transform: rotateX(90deg) translateZ(80px); }
+.bottom { transform: rotateX(-90deg) translateZ(80px); }
+
+@keyframes spinY {
+  from { transform: rotateY(-360deg); }
+  to   { transform: rotateY(0deg); }
+}
+
+@keyframes settle {
+  0%   { transform: rotateY(0deg) translateY(-5px); }
+  100% { transform: rotateY(0deg) translateY(0px); }
+}
+
+/* Texto final */
+#hintText {
+  opacity: 0;
+  margin-top: 25px;
+  font-size: 22px;
+  color: #444;
+  transition: opacity 2s ease;
+}
+
+.showText {
+  opacity: 1 !important;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Hi Maria Clara</h1>
+<h2>Sometimes the right word changes everything.</h2>
+
+<div id="inputArea">
+  <input id="secretWord" type="text" placeholder="Type the word..." />
+  <button onclick="checkWord()">Reveal</button>
+</div>
+
+<div id="boxContainer">
+  <div class="scene">
+    <div class="box" id="box">
+      <div class="face front"></div>
+      <div class="face back"></div>
+      <div class="face right"></div>
+      <div class="face left"></div>
+      <div class="face top"></div>
+      <div class="face bottom"></div>
+    </div>
+  </div>
+
+  <div id="hintText">Try it.</div>
+</div>
+
+<audio id="clickSound">
+  <source src="https://www.soundjay.com/mechanical/sounds/mechanical-switch-1.mp3">
+</audio>
+
+<script>
+const input = document.getElementById("secretWord");
+
+input.addEventListener("keypress", function(event) {
+  if (event.key === "Enter") {
+    checkWord();
+  }
+});
+
+function checkWord() {
+
+  const word = input.value.toLowerCase().trim();
+  const boxContainer = document.getElementById("boxContainer");
+  const box = document.getElementById("box");
+  const hint = document.getElementById("hintText");
+  const inputArea = document.getElementById("inputArea");
+  const sound = document.getElementById("clickSound");
+
+  if (word === "perfect") {
+
+    inputArea.classList.add("fade-out");
+
+    setTimeout(() => {
+      inputArea.style.display = "none";
+    }, 1000);
+
+    boxContainer.classList.add("show");
+    box.classList.add("spin-once");
+
+    sound.play();
+
+    setTimeout(() => {
+      box.classList.add("settle");
+      hint.classList.add("showText");
+    }, 4000);
+  }
+}
+</script>
+
+</body>
+</html>
+
